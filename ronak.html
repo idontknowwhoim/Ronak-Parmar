@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ronak Parmar | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0a0a0a;
+    color:white;
+    overflow-x:hidden;
+}
+body::before{
+    content:'';
+    position:fixed;
+    width:700px;
+    height:700px;
+    background:
+    radial-gradient(
+        circle,
+        rgba(124,92,59,.18),
+        transparent 70%
+    );
+    top:-300px;
+    right:-200px;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* CUSTOM CURSOR */
+
+.cursor{
+    width:20px;
+    height:20px;
+    border:2px solid #7c5c3b;
+    border-radius:50%;
+    position:fixed;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:9999;
+    transition:.08s;
+}
+
+/* SPOTLIGHT */
+
+.spotlight{
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    background:#7c5c3b;
+    filter:blur(100px);
+    opacity:.12;
+    pointer-events:none;
+    z-index:0;
+    will-change:transform;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+}
+
+.hero img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(.3);
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+    to top,
+    #0a0a0a,
+    rgba(0,0,0,.4));
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+}
+
+.small{
+    letter-spacing:5px;
+    color:#aaa;
+    margin-bottom:15px;
+}
+
+#typing{
+    font-size:clamp(4rem,12vw,10rem);
+    font-weight:800;
+    line-height:1;
+    animation:float 5s ease-in-out infinite;
+}
+
+#typing::after{
+    content:"|";
+    animation:blink .7s infinite;
+}
+
+.outline{
+    font-size:clamp(3rem,8vw,7rem);
+    color:transparent;
+    -webkit-text-stroke:1px rgba(255,255,255,.2);
+}
+
+.subtitle{
+    max-width:600px;
+    color:#ccc;
+    margin-top:25px;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:40px;
+    padding:15px 35px;
+    text-decoration:none;
+    color:white;
+    border:1px solid rgba(255,255,255,.2);
+
+    transition:
+    all .45s cubic-bezier(.22,1,.36,1);
+}
+
+.btn:hover{
+    background:#7c5c3b;
+    border-color:#7c5c3b;
+}
+
+/* SECTION */
+
+section{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+    padding:120px 0;
+    position:relative;
+    z-index:2;
+}
+
+.section-tag{
+    color:#7c5c3b;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+.glass{
+    background:rgba(255,255,255,.04);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:50px;
+
+    transition:
+    transform .45s cubic-bezier(.22,1,.36,1);
+}
+
+.glass:hover{
+    transform:translateY(-10px);
+}
+
+.title{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.text{
+    color:#c5c5c5;
+    line-height:1.9;
+}
+
+/* SKILLS */
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.skill{
+    text-align:center;
+    padding:35px;
+    background:#111;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,.05);
+
+    transition:
+    transform .45s cubic-bezier(.22,1,.36,1),
+    background .3s ease;
+}
+
+.skill:hover{
+    background:#171717;
+    transform:translateY(-8px);
+}
+
+/* PROJECTS */
+
+.projects{
+    display:grid;
+    gap:25px;
+}
+
+.project{
+    background:#111;
+    border-radius:20px;
+    padding:40px;
+    border:1px solid rgba(255,255,255,.05);
+
+    transition:
+    transform .45s cubic-bezier(.22,1,.36,1);
+}
+
+.project:hover{
+    transform:translateX(10px);
+}
+
+.project h2{
+    margin-bottom:10px;
+}
+
+.project p{
+    color:#aaa;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact h2{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.contact p{
+    color:#bdbdbd;
+}
+
+/* REVEAL */
+
+..reveal{
+    opacity:0;
+    transform:
+    translateY(60px)
+    scale(.97);
+
+    transition:
+    opacity .8s ease,
+    transform .8s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:
+    translateY(0)
+    scale(1);
+}
+footer{
+    text-align:center;
+    color:#666;
+    padding:50px;
+}
+
+/* ANIMATIONS */
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .glass{
+        padding:30px;
+    }
+
+    .title{
+        font-size:2rem;
+    }
+
+    .contact h2{
+        font-size:2.5rem;
+    }
+
+}
+.glass,
+.project,
+.skill,
+#typing,
+.spotlight{
+    will-change:transform;
+    transform:translateZ(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="spotlight"></div>
+
+<section class="hero">
+
+<img src="ronak.jpg" alt="Ronak">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<p class="small">
+AHMEDABAD • AGE 18
+</p>
+
+<h1 id="typing"></h1>
+
+<h2 class="outline">
+DEVELOPER
+</h2>
+
+<p class="subtitle">
+Creating digital experiences that matter.
+Building modern websites, interfaces and ideas
+inspired by clean design and creativity.
+</p>
+
+<a href="#about" class="btn">
+Explore
+</a>
+
+</div>
+
+</section>
+
+<section id="about" class="reveal">
+
+<p class="section-tag">
+01 / ABOUT
+</p>
+
+<div class="glass">
+
+<h2 class="title">
+I BUILD STUFF.
+</h2>
+
+<p class="text">
+I'm Ronak Parmar, an 18-year-old developer from Ahmedabad.
+I enjoy designing modern interfaces and recreating real-world
+products. My work includes Amazon, Flipkart and Blinkit inspired
+projects while continuously exploring new technologies.
+</p>
+
+</div>
+
+</section>
+
+<section class="reveal">
+
+<p class="section-tag">
+02 / SKILLS
+</p>
+
+<div class="skills">
+
+<div class="skill">UI/UX Design</div>
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">Bootstrap</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Responsive Design</div>
+
+</div>
+
+</section>
+
+<section class="reveal">
+
+<p class="section-tag">
+03 / PROJECTS
+</p>
+
+<div class="projects">
+
+<div class="project">
+<h2>Amazon Clone</h2>
+<p>E-commerce interface inspired by Amazon.</p>
+</div>
+
+<div class="project">
+<h2>Flipkart Clone</h2>
+<p>Responsive shopping experience.</p>
+</div>
+
+<div class="project">
+<h2>Blinkit Clone</h2>
+<p>Modern grocery delivery platform UI.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact reveal">
+
+<p class="section-tag">
+04 / CONTACT
+</p>
+
+<h2>
+LET'S CONNECT
+</h2>
+
+<p>
+GitHub: idontknowwhoiam
+</p>
+
+<p>
+Ahmedabad, India
+</p>
+
+</section>
+
+<footer>
+© 2026 Ronak Parmar
+</footer>
+
+<script>
+
+/* TYPING EFFECT */
+
+const text = "RONAK PARMAR";
+const typing = document.getElementById("typing");
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < text.length){
+
+        typing.innerHTML += text.charAt(i);
+        i++;
+
+        setTimeout(typeWriter,150);
+
+    }
+
+}
+
+typeWriter();
+
+/* CUSTOM CURSOR */
+
+const cursor =
+document.querySelector(".cursor");
+let cursorX = 0;
+let cursorY = 0;
+
+let targetX = 0;
+let targetY = 0;
+
+document.addEventListener("mousemove",(e)=>{
+
+    targetX = e.clientX;
+    targetY = e.clientY;
+
+});
+
+function animateCursor(){
+
+    cursorX += (targetX - cursorX) * 0.2;
+    cursorY += (targetY - cursorY) * 0.2;
+
+    cursor.style.transform =
+    `translate(${cursorX}px, ${cursorY}px)`;
+
+    requestAnimationFrame(
+        animateCursor
+    );
+}
+
+animateCursor();
+
+/* SPOTLIGHT */
+
+const spotlight =
+document.querySelector(".spotlight");
+
+let mouseX = 0;
+let mouseY = 0;
+
+let currentX = 0;
+let currentY = 0;
+
+document.addEventListener("mousemove",(e)=>{
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+});
+
+function animateSpotlight(){
+
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
+
+    spotlight.style.transform =
+    `translate(${currentX - 175}px,
+               ${currentY - 175}px)`;
+
+    requestAnimationFrame(
+        animateSpotlight
+    );
+}
+
+animateSpotlight();
+
+/* SCROLL REVEAL */
+
+const reveals =
+document.querySelectorAll(".reveal");
+
+window.addEventListener("scroll",()=>{
+
+    reveals.forEach((item)=>{
+
+        const top =
+        item.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+
+            item.classList.add("active");
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
